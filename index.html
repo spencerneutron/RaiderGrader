@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bucketed Grading — Vanilla JS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <h1>Bucketed Grading — Penalty / Reward Cards</h1>
+</header>
+
+<main>
+  <!-- LEFT: Library & Roster -->
+  <div class="col-left">
+    <section>
+      <h2>Card Library</h2>
+      <div class="content">
+        <div class="grid3">
+          <input id="card-name" placeholder="Name (e.g., Late submission)" />
+          <input id="card-points" placeholder="Points (e.g., -5 or +10)" />
+          <input id="card-group" placeholder="Group (e.g., Minor, Major, Reward)" />
+        </div>
+        <textarea id="card-notes" class="mt8" rows="2" placeholder="Notes / examples (optional)"></textarea>
+        <div class="row mt8">
+          <button class="btn primary" id="add-card">Add Card</button>
+          <button class="btn" id="export-cards">Export</button>
+          <label class="btn ghost" for="import-cards-input">Import</label>
+          <input id="import-cards-input" type="file" accept="application/json" style="display:none" />
+        </div>
+
+        <div class="list mt12" id="card-list"></div>
+      </div>
+    </section>
+
+    <section class="mt16">
+      <h2>Roster</h2>
+      <div class="content">
+        <div class="row">
+          <input id="player-name" placeholder="Add player name…" />
+          <button class="btn primary" id="add-player">Add</button>
+        </div>
+        <div class="list mt12" id="player-list"></div>
+        <div class="row mt12">
+          <button class="btn" id="export-roster">Export</button>
+          <label class="btn ghost" for="import-roster-input">Import</label>
+          <input id="import-roster-input" type="file" accept="application/json" style="display:none" />
+        </div>
+      </div>
+    </section>
+
+    <section class="mt16">
+      <h2>Storage & Backups</h2>
+      <div class="content small">
+        <div>Storage Key: <span class="mono" id="storage-key"></span></div>
+        <div class="mt8">Schema Version: <span class="mono" id="schema-version"></span></div>
+        <div class="mt8 row">
+          <button class="btn warn" id="wipe-storage">Wipe Local Data</button>
+          <button class="btn" id="export-everything">Export All</button>
+          <label class="btn ghost" for="import-everything-input">Import All</label>
+          <input id="import-everything-input" type="file" accept="application/json" style="display:none" />
+        </div>
+        <p class="muted mt8">Local-only; guarded parse with auto-backup if corrupt.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT: Sessions & Scoring -->
+  <div class="col-right">
+    <section>
+      <h2>Sessions</h2>
+      <div class="content">
+        <div class="row wrap">
+          <input id="session-name" class="grow" placeholder="New session name (e.g., Week 3 Lab)" />
+          <button class="btn primary" id="start-session">Start Session</button>
+          <select id="active-session"></select>
+          <button class="btn" id="close-session">Close Session</button>
+        </div>
+        <div class="mt8 small muted">
+          Starting a session clears per-player tallies for that session (roster persists).
+        </div>
+        <div id="session-meta" class="mt12 small"></div>
+      </div>
+    </section>
+
+    <section class="mt16">
+      <h2>Assign Cards</h2>
+      <div class="content">
+        <div class="grid3">
+          <select id="assign-player"></select>
+          <select id="assign-card"></select>
+          <input id="assign-notes" placeholder="(optional) note for this assignment" />
+        </div>
+        <div class="row mt8">
+          <button class="btn primary" id="assign-btn">Assign</button>
+          <button class="btn" id="undo-last">Undo Last</button>
+        </div>
+
+        <div class="mt12">
+          <div class="cluster" id="recent-assignments"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt16">
+      <h2>Leaderboard (Active Session)</h2>
+      <div class="content">
+        <table>
+          <thead>
+            <tr><th>Player</th><th class="right">Total Points</th></tr>
+          </thead>
+          <tbody id="leaderboard"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt16">
+      <h2>Audit Log (Active Session)</h2>
+      <div class="content">
+        <div class="list" id="audit-log"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

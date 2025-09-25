@@ -1,0 +1,27 @@
+{
+  "name": "Static Web Server (Node http-server)",
+  "image": "node:22-alpine",
+  "overrideCommand": true,
+
+  // VS Code will mount your folder at the workspace root.
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+  // Forward 8080 from container -> host so you can hit localhost:8080
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Web server", "onAutoForward": "openBrowser" }
+  },
+
+  // Start a simple static server that serves the workspace
+  // -a 0.0.0.0 binds to all interfaces so the port forward works
+  "postStartCommand": "sh -lc 'npx --yes http-server -p 8080 -a 0.0.0.0 .'",
+
+  // Nice-to-haves
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next"
+      ]
+    }
+  }
+}
