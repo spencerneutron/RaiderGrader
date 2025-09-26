@@ -1,5 +1,7 @@
 RaiderGrader — Bucketed Grading (minimal)
 
+[Try It Out](https://spencerneutron.github.io/RaiderGrader/)
+
 Purpose
 -------
 Tiny, dependency-free ES-module web app to measure performance using penalty/reward cards (primarily for World of Warcraft raiding). The app runs entirely client-side and stores data in browser localStorage.
